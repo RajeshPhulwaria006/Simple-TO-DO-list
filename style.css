@@ -1,0 +1,134 @@
+:root {
+    --bg: #0f172a;
+    --card: #111827;
+    --muted: #94a3b8;
+    --text: #e5e7eb;
+    --accent: #22c55e;
+    --danger: #ef4444;
+}
+
+* {
+    box-sizing: border-box
+}
+
+body {
+    margin: 0;
+    font-family: system-ui, -apple-system, Segoe UI, Roboto, Inter, Arial, sans-serif;
+    background: linear-gradient(180deg, #0b1024, #0f172a);
+    color: var(--text);
+    min-height: 100dvh;
+    display: grid;
+    place-items: center;
+}
+
+.app {
+    width: min(680px, 92%);
+    background: var(--card);
+    border: 1px solid rgba(255, 255, 255, .06);
+    border-radius: 18px;
+    padding: 24px;
+    box-shadow: 0 10px 40px rgba(0, 0, 0, .35)
+}
+
+h1 {
+    margin: 0 0 16px;
+    font-size: 1.5rem;
+    letter-spacing: .3px
+}
+
+form {
+    display: flex;
+    gap: 10px
+}
+
+input[type="text"] {
+    flex: 1;
+    padding: 12px 14px;
+    border-radius: 12px;
+    border: 1px solid rgba(255, 255, 255, .08);
+    background: #0b1220;
+    color: var(--text);
+    outline: none
+}
+
+input[type="text"]::placeholder {
+    color: #718096
+}
+
+button {
+    padding: 12px 14px;
+    border-radius: 12px;
+    border: 1px solid rgba(255, 255, 255, .08);
+    background: #141a2c;
+    color: var(--text);
+    cursor: pointer
+}
+
+button:hover {
+    filter: brightness(1.1)
+}
+
+ul {
+    list-style: none;
+    padding: 0;
+    margin: 16px 0 0;
+    display: grid;
+    gap: 8px
+}
+
+li.todo {
+    display: grid;
+    grid-template-columns: auto 1fr auto;
+    align-items: center;
+    gap: 10px;
+    padding: 12px;
+    border-radius: 14px;
+    background: #0b1220;
+    border: 1px solid rgba(255, 255, 255, .06)
+}
+
+li.todo.done span {
+    opacity: .6;
+    text-decoration: line-through
+}
+
+input.toggle {
+    width: 18px;
+    height: 18px
+}
+
+.delete {
+    border-color: rgba(239, 68, 68, .35);
+    color: #fecaca
+}
+
+.row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    margin-top: 12px;
+    color: var(--muted);
+    font-size: .9rem
+}
+
+.tips {
+    opacity: .8
+}
+
+@media (prefers-color-scheme: light) {
+    body {
+        background: #edf2f7;
+        color: #111827
+    }
+
+    .app {
+        background: white
+    }
+
+    input[type="text"],
+    li.todo {
+        background: #f8fafc;
+        color: #111827
+    }
+}
